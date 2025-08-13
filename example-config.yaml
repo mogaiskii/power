@@ -1,0 +1,76 @@
+# Example Power CLI Configuration
+# Copy this file to ~/.power/config.yaml and customize as needed
+
+# Application version
+version: "1.0.0"
+
+# Default path for 'power jump' command (without arguments)
+default_path: "~/Projects"
+
+# Path shortcuts for 'power jump <shortcut>' command
+shortcuts:
+  projects: "~/Projects"
+  work: "~/Work"
+  temp: "/tmp"
+  downloads: "~/Downloads"
+  documents: "~/Documents"
+  code: "~/Code"
+  desktop: "~/Desktop"
+
+# Up command configurations for 'power up' commands
+# Format: name, environment variable, shell command that returns the value
+up:
+  - name: "pip"
+    env: "MY_SPECIAL"
+    command: "echo 'pip_env_data'"
+
+  - name: "poetry"
+    env: "MY_SPECIAL"
+    command: "echo 'poetry_env_data'"
+
+  - name: "dock"
+    env: "MY_SPECIAL"
+    command: "echo 'docker_env_data'"
+
+# Custom commands with shell scripts
+# These can be executed with 'power run <command_name>'
+custom_commands:
+  - name: "status"
+    description: "Show git status and current branch"
+    script: "git status && echo 'Current branch:' && git branch --show-current"
+  
+  - name: "update"
+    description: "Pull latest changes and update dependencies"
+    script: "git pull && echo 'Updating dependencies...' && npm install"
+  
+  - name: "clean"
+    description: "Clean build artifacts and temporary files"
+    script: "rm -rf build/ dist/ node_modules/ .cache/ && echo 'Cleanup complete!'"
+  
+  - name: "serve"
+    description: "Start development server"
+    script: "npm run dev"
+  
+  - name: "build"
+    description: "Build the project"
+    script: "npm run build"
+  
+  - name: "test"
+    description: "Run tests"
+    script: "npm test"
+  
+  - name: "deploy"
+    description: "Deploy to production"
+    script: "npm run deploy"
+  
+  - name: "backup"
+    description: "Create backup of important files"
+    script: "tar -czf backup-$(date +%Y%m%d).tar.gz src/ config/ && echo 'Backup created!'"
+  
+  - name: "docker-build"
+    description: "Build and run Docker container"
+    script: "docker build -t myapp . && docker run -p 3000:3000 myapp"
+  
+  - name: "python-venv"
+    description: "Activate Python virtual environment"
+    script: "source venv/bin/activate && echo 'Virtual environment activated'"
